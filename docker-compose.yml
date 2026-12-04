@@ -1,0 +1,19 @@
+# Local development only -- Render does not read this file; it builds
+# the Dockerfile directly (or a native Python runtime) and ignores
+# docker-compose.yml entirely. Kept here purely for `docker compose up`
+# on your own machine.
+services:
+  urban-intelligence:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Handy for local dev so uploaded videos/frames are inspectable
+      # from the host without shelling into the container. Job history
+      # itself is in-memory now (core/database.py), so there's nothing
+      # to persist for that.
+      - ./uploads:/app/uploads
+      - ./frames:/app/frames
+    restart: unless-stopped

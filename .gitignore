@@ -1,0 +1,31 @@
+# Secrets -- never commit these
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+ENV/
+
+# Generated / runtime data -- keep the folders (via .gitkeep) but not contents
+uploads/videos/*
+!uploads/videos/.gitkeep
+frames/*
+!frames/.gitkeep
+reports/generated/*
+!reports/generated/.gitkeep
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

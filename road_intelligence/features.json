@@ -1,0 +1,25 @@
+{
+  "category": "Road Intelligence",
+  "features": [
+    {
+      "id": "pothole",
+      "name": "Pothole Detection",
+      "description": "Detect potholes and road surface damage from bus camera footage."
+    },
+    {
+      "id": "waterlogging",
+      "name": "Waterlogging Detection",
+      "description": "Detect water accumulation and waterlogged road areas."
+    },
+    {
+      "id": "zebra_crossing",
+      "name": "Missing Zebra Crossing Detection",
+      "description": "Identify locations where expected pedestrian crossings are missing or unclear."
+    },
+    {
+      "id": "infrastructure",
+      "name": "Road/Infrastructure Condition Monitoring",
+      "description": "Identify visible road and public infrastructure deficiencies."
+    }
+  ]
+}

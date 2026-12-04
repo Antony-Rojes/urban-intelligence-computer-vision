@@ -1,0 +1,40 @@
+# Never bake secrets into the image -- Render sets these as real
+# environment variables in its dashboard instead.
+.env
+*.env
+!.env.example
+
+# Local virtualenv / Python cruft
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Runtime scratch data -- these get created fresh inside the container
+# and don't need to be shipped from your local machine.
+uploads/videos/*
+uploads/live_refs/*
+uploads/live_frames/*
+frames/*
+!uploads/videos/.gitkeep
+!frames/.gitkeep
+
+# Editor / OS / VCS cruft
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Misc project files not needed at runtime
+README.md
+project_tree.txt
+Photos_and_Videos.txt
+*.zip
+tests/
+requirements-dev.txt

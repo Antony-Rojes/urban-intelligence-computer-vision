@@ -1,0 +1,20 @@
+{
+  "category": "Intelligent Search & Tracking",
+  "features": [
+    {
+      "id": "anpr",
+      "name": "Automatic Number Plate Recognition",
+      "description": "Detect and read vehicle registration numbers from bus camera footage."
+    },
+    {
+      "id": "vehicle_tracking",
+      "name": "Vehicle Tracking",
+      "description": "Track a detected vehicle across available frames and record its movement."
+    },
+    {
+      "id": "live_face_recognition",
+      "name": "Live Face Recognition (Missing Person & Person-of-Interest Search)",
+      "description": "Upload a reference photo, then scan a live camera feed in real time for a facial match."
+    }
+  ]
+}

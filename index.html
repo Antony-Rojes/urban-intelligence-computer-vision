@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Intelligence — Government Command Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #ffffff;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8fafc;
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent-blue: #2563eb;
+    --accent-blue-dark: #1d4ed8;
+    --accent-blue-light: #eff6ff;
+    --accent-blue-border: #bfdbfe;
+    --accent-emerald: #10b981;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Full Screen Shell (Left to Right Edge-to-Edge) */
+  .app-shell {
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* ============ TOPBAR (FULL WIDTH) ============ */
+  .topbar {
+    width: 100%;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .brand-mark {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    box-shadow: 0 0 0 4px var(--accent-blue-light), 0 0 0 5px var(--accent-blue-border);
+    display: inline-block;
+  }
+
+  .brand-text h1 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .brand-text p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .topbar-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    font-size: 0.825rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-emerald);
+    animation: statusPulse 2s infinite ease-in-out;
+  }
+
+  @keyframes statusPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+  }
+
+  /* ============ MAIN HUB LANDING ============ */
+  .hub-main {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .hub-intro {
+    width: 100%;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 24px;
+  }
+
+  .hub-eyebrow {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-blue);
+    background-color: var(--accent-blue-light);
+    border: 1px solid var(--accent-blue-border);
+    padding: 4px 14px;
+    border-radius: 9999px;
+    margin-bottom: 12px;
+  }
+
+  .hub-intro h2 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
+  }
+
+  .hub-intro p {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    max-width: 900px;
+    line-height: 1.6;
+  }
+
+  /* ============ CARDS GRID (FULL WIDTH 2 COLUMNS) ============ */
+  .hub-cards {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .hub-card {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 36px 32px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+  }
+
+  .hub-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background-color: transparent;
+    border-top-left-radius: var(--radius-lg);
+    border-bottom-left-radius: var(--radius-lg);
+    transition: background-color 0.25s ease;
+  }
+
+  .hub-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hub-card:hover::before {
+    background-color: var(--accent-blue);
+  }
+
+  .hub-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hub-card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    background-color: var(--accent-blue-light);
+    border: 1px solid var(--accent-blue-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pulse-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    box-shadow: 0 0 10px rgba(37, 99, 235, 0.5);
+    animation: liveGlow 1.5s infinite alternate ease-in-out;
+  }
+
+  @keyframes liveGlow {
+    from { opacity: 0.5; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1.15); }
+  }
+
+  .scan-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 20px;
+  }
+
+  .scan-bars i {
+    width: 4px;
+    background-color: var(--accent-blue);
+    border-radius: 2px;
+    display: block;
+    animation: barPulse 1.2s infinite ease-in-out alternate;
+  }
+
+  .scan-bars i:nth-child(1) { height: 60%; animation-delay: 0s; }
+  .scan-bars i:nth-child(2) { height: 100%; animation-delay: 0.2s; }
+  .scan-bars i:nth-child(3) { height: 40%; animation-delay: 0.4s; }
+  .scan-bars i:nth-child(4) { height: 80%; animation-delay: 0.6s; }
+
+  @keyframes barPulse {
+    from { transform: scaleY(0.5); opacity: 0.5; }
+    to { transform: scaleY(1.1); opacity: 1; }
+  }
+
+  .hub-card-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-blue);
+    background-color: var(--accent-blue-light);
+    border: 1px solid var(--accent-blue-border);
+    padding: 4px 12px;
+    border-radius: 9999px;
+  }
+
+  .hub-card-body h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .hub-card-body p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .hub-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+    border-top: 1px solid var(--bg-subtle);
+  }
+
+  .hub-card-cta {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--accent-blue);
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .hub-card:hover .hub-card-cta {
+    background-color: var(--accent-blue-dark);
+    transform: translateX(4px);
+  }
+
+  /* ============ FOOTER ============ */
+  .hub-footnote {
+    width: 100%;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    padding: 24px 0 8px 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: auto;
+  }
+
+  /* ============ RESPONSIVE MEDIA QUERIES ============ */
+  @media (max-width: 900px) {
+    .hub-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .app-shell {
+      padding: 16px;
+      gap: 24px;
+    }
+
+    .topbar {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px;
+    }
+
+    .hub-intro h2 {
+      font-size: 1.75rem;
+    }
+
+    .hub-card {
+      padding: 24px 20px;
+    }
+
+    .hub-card-body h3 {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-shell hub-shell">
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>Urban Intelligence Command Center</h1>
+        <p>Government Sensing & Autonomous AI Vision Analytics</p>
+      </div>
+    </div>
+
+    <div class="topbar-meta">
+      <div class="status-pill" id="systemStatus">
+        <span class="status-dot"></span>
+        <span>System Operational</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MAIN HUB LANDING ============ -->
+  <main class="hub-main">
+    <div class="hub-intro">
+      <span class="hub-eyebrow">Official Officers Portal</span>
+      <h2>Select Command Capability</h2>
+      <p>Monitor real-time Coimbatore public transport fleet locations or dispatch autonomous AI vision analysis tasks against onboard camera feeds.</p>
+    </div>
+
+    <div class="hub-cards">
+      
+      <!-- CARD 1: LIVE TRACKING -->
+      <a class="hub-card" href="live-tracking.html">
+        <div class="hub-card-header">
+          <div class="hub-card-icon">
+            <span class="pulse-dot"></span>
+          </div>
+          <span class="hub-card-tag">Fleet Location & Mapping</span>
+        </div>
+        
+        <div class="hub-card-body">
+          <h3>01 — Live Fleet Tracking Map</h3>
+          <p>Real-time telemetry map of active buses across Coimbatore. Select any vehicle marker to pull its instant JSON intelligence report.</p>
+        </div>
+
+        <div class="hub-card-footer">
+          <div class="hub-card-cta">
+            Launch Live Tracking Map &rarr;
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 2: DYNAMIC INTELLIGENCE -->
+      <a class="hub-card" href="dashboard.html">
+        <div class="hub-card-header">
+          <div class="hub-card-icon">
+            <div class="scan-bars">
+              <i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <span class="hub-card-tag">AI Vision Analytics</span>
+        </div>
+        
+        <div class="hub-card-body">
+          <h3>02 — Autonomous Sensing Dashboard</h3>
+          <p>Upload bus-camera video footage and dispatch road intelligence, traffic sensing, search, or automated alerting tasks.</p>
+        </div>
+
+        <div class="hub-card-footer">
+          <div class="hub-card-cta">
+            Open Sensing Dashboard &rarr;
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <footer class="hub-footnote">
+      Bharat Electronics Limited &bull; Public Transport Autonomous Sensing Infrastructure
+    </footer>
+  </main>
+
+</div>
+
+</body>
+</html>

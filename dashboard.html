@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urban Intelligence — Fleet Command</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ============ TOPBAR ============ -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1>Urban Intelligence</h1>
+        <p>Fleet-sourced sensing for public transport cameras</p>
+      </div>
+    </div>
+
+    <div class="topbar-meta">
+      <a class="btn btn-text hub-back-link" href="index.html">← Hub</a>
+      <div class="meta-item" id="modelMeta">
+        <span class="meta-label">Model</span>
+        <span class="meta-value mono" id="modelValue">—</span>
+      </div>
+      <div class="meta-item" id="keysMeta">
+        <span class="meta-label">API keys</span>
+        <span class="meta-value mono" id="keysValue">—</span>
+      </div>
+      <div class="status-pill" id="systemStatus">
+        <span class="status-dot"></span>
+        <span id="systemStatusLabel">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ============ LEFT: TASKING RAIL ============ -->
+    <nav class="rail rail-left" aria-label="Intelligence categories">
+      <div class="rail-heading">Assign Task</div>
+      <div id="categoryList" class="category-list">
+        <!-- populated by dashboard.js from /api/features -->
+      </div>
+    </nav>
+
+    <!-- ============ MAIN STAGE ============ -->
+    <main class="stage">
+
+      <section class="panel" id="uploadPanel">
+        <div class="panel-head">
+          <h2>01 — Bus camera footage</h2>
+          <p>Upload recorded footage to simulate an onboard camera feed.</p>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="videoInput" accept="video/*" hidden>
+          <div class="dropzone-inner">
+            <span class="dropzone-icon" aria-hidden="true">⭱</span>
+            <p class="dropzone-title">Drop a video, or</p>
+            <button class="btn btn-primary" id="selectVideoBtn" type="button">Choose file</button>
+            <p class="dropzone-hint">MP4, MOV, AVI, MKV, WEBM — up to 250MB</p>
+          </div>
+          <div class="selected-file" id="selectedFile" hidden>
+            <span class="file-icon" aria-hidden="true">▶</span>
+            <span class="file-name mono" id="selectedFileName"></span>
+            <span class="file-size mono" id="selectedFileSize"></span>
+            <button class="btn-text" id="clearVideoBtn" type="button">Remove</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="taskPanel">
+        <div class="panel-head">
+          <h2>02 — Selected task</h2>
+          <p>Pick an intelligence capability from the left rail, then dispatch.</p>
+        </div>
+
+        <div class="task-summary" id="taskSummary">
+          <div class="task-empty" id="taskEmpty">No task selected yet.</div>
+          <div class="task-selected" id="taskSelected" hidden>
+            <span class="task-category mono" id="taskCategoryLabel"></span>
+            <h3 id="taskFeatureLabel"></h3>
+            <p id="taskFeatureDescription"></p>
+          </div>
+        </div>
+
+        <div class="task-actions">
+          <button class="btn btn-primary btn-lg" id="runTaskBtn" type="button" disabled>
+            Dispatch analysis
+          </button>
+          <span class="task-hint" id="taskHint">Select a video and a task to enable this.</span>
+        </div>
+      </section>
+
+      <section class="panel" id="resultPanel" hidden>
+        <div class="panel-head">
+          <h2>03 — Result</h2>
+          <p id="resultSubtitle"></p>
+        </div>
+
+        <div class="job-progress" id="jobProgress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="progress-label mono" id="progressLabel">Queued</span>
+        </div>
+
+        <div class="result-body" id="resultBody" hidden>
+          <div class="result-headline">
+            <span class="detection-badge" id="detectionBadge">—</span>
+            <div class="confidence-readout mono" id="confidenceReadout"></div>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-col">
+              <h4>Summary</h4>
+              <p id="resultSummary">—</p>
+              <h4>Description</h4>
+              <p id="resultDescription">—</p>
+              <details class="raw-json" id="rawJsonDetails">
+                <summary>Full model response (JSON)</summary>
+                <pre class="mono" id="rawJsonBlock"></pre>
+              </details>
+            </div>
+
+            <div class="result-col">
+              <h4>Evidence frames</h4>
+              <div class="frame-grid" id="frameGrid"></div>
+              <dl class="meta-list mono" id="metaList"></dl>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-error" id="resultError" hidden></div>
+      </section>
+
+      <section class="panel" id="liveSearchPanel" hidden>
+        <div class="panel-head">
+          <h2>Live Face Recognition</h2>
+          <p>Upload a reference photo, then open the live camera to scan for a match in real time.</p>
+        </div>
+
+        <div class="live-search-grid">
+          <div class="live-search-col">
+            <h4>01 — Reference photo</h4>
+            <div class="dropzone dropzone-sm" id="liveRefDropzone">
+              <input type="file" id="liveRefInput" accept="image/*" hidden>
+              <div class="dropzone-inner">
+                <span class="dropzone-icon" aria-hidden="true">⭱</span>
+                <p class="dropzone-title">Drop a photo, or</p>
+                <button class="btn btn-primary" id="liveRefSelectBtn" type="button">Choose photo</button>
+                <p class="dropzone-hint">JPG, PNG, WEBP — a clear, front-facing photo works best</p>
+              </div>
+              <div class="live-ref-selected" id="liveRefSelected" hidden>
+                <img class="ref-thumb" id="liveRefThumb" alt="Reference photo">
+                <span class="file-name mono" id="liveRefName"></span>
+                <button class="btn-text" id="liveRefClearBtn" type="button">Remove</button>
+              </div>
+            </div>
+
+            <div class="live-camera-controls">
+              <button class="btn btn-primary btn-lg" id="liveStartBtn" type="button" disabled>
+                Open live camera access
+              </button>
+              <button class="btn btn-lg" id="liveStopBtn" type="button" hidden>Stop scanning</button>
+            </div>
+            <span class="task-hint" id="liveHint">Upload a reference photo to enable this.</span>
+          </div>
+
+          <div class="live-search-col">
+            <h4>02 — Live feed</h4>
+            <div class="live-camera-frame">
+              <video id="liveVideo" autoplay playsinline muted></video>
+              <canvas id="liveCanvas" hidden></canvas>
+              <span class="live-scanning-indicator" id="liveScanningIndicator" hidden>Scanning…</span>
+              <div class="live-match-banner" id="liveMatchBanner" hidden></div>
+            </div>
+
+            <h4>Match log</h4>
+            <div class="live-log" id="liveLog"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ RIGHT: EVENT LOG ============ -->
+    <aside class="rail rail-right" aria-label="Event log">
+      <div class="rail-heading">
+        Event log
+        <button class="btn-text" id="refreshHistoryBtn" type="button">Refresh</button>
+      </div>
+      <div class="event-feed" id="eventFeed">
+        <div class="event-empty">No analyses yet this session.</div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<template id="categoryTemplate">
+  <div class="category-group">
+    <button class="category-toggle" type="button">
+      <span class="category-label"></span>
+      <span class="category-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="feature-list"></div>
+  </div>
+</template>
+
+<template id="featureItemTemplate">
+  <button class="feature-item" type="button">
+    <span class="feature-name"></span>
+    <span class="feature-desc"></span>
+  </button>
+</template>
+
+<template id="eventItemTemplate">
+  <button class="event-item" type="button">
+    <span class="event-status-dot"></span>
+    <div class="event-item-body">
+      <span class="event-feature mono"></span>
+      <span class="event-video"></span>
+      <span class="event-time mono"></span>
+    </div>
+  </button>
+</template>
+
+<script src="js/api.js"></script>
+<script src="js/upload.js"></script>
+<script src="js/jobs.js"></script>
+<script src="js/history.js"></script>
+<script src="js/liveSearch.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "category": "Command, Events & Alerts",
+  "features": [
+    {
+      "id": "fleet_tasking",
+      "name": "Dynamic Fleet Tasking",
+      "description": "Assign selected buses specific AI monitoring tasks based on operational requirements."
+    },
+    {
+      "id": "central_command",
+      "name": "Central Command",
+      "description": "Enable centralized control and coordination of AI-enabled public transport sensing units."
+    },
+    {
+      "id": "event_detection",
+      "name": "Event Detection",
+      "description": "Detect important road, traffic and public-safety events from bus camera footage."
+    },
+    {
+      "id": "real_time_alerts",
+      "name": "Real-Time Alerts",
+      "description": "Generate alerts when significant events or detected conditions require attention."
+    },
+    {
+      "id": "evidence_capture",
+      "name": "Evidence Capture",
+      "description": "Preserve relevant frames and analysis information as evidence for detected events."
+    },
+    {
+      "id": "timestamp_gps",
+      "name": "Timestamp & GPS Logging",
+      "description": "Associate detected events with timestamp and GPS/location information when available."
+    }
+  ]
+}

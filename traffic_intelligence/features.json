@@ -1,0 +1,35 @@
+{
+  "category": "Traffic Intelligence",
+  "features": [
+    {
+      "id": "vehicle_detection_bike",
+      "name": "Vehicle Detection - Bike",
+      "description": "Detect bikes visible in bus camera footage."
+    },
+    {
+      "id": "vehicle_detection_car",
+      "name": "Vehicle Detection - Car",
+      "description": "Detect cars visible in bus camera footage."
+    },
+    {
+      "id": "vehicle_detection_bus",
+      "name": "Vehicle Detection - Bus",
+      "description": "Detect buses visible in bus camera footage."
+    },
+    {
+      "id": "vehicle_classification",
+      "name": "Vehicle Classification",
+      "description": "Classify detected vehicles into cars, bikes, and buses."
+    },
+    {
+      "id": "vehicle_counting",
+      "name": "Vehicle Counting",
+      "description": "Count vehicles visible in the analyzed frames."
+    },
+    {
+      "id": "congestion",
+      "name": "Congestion Detection",
+      "description": "Detect traffic congestion primarily based on distance and spacing between vehicles."
+    }
+  ]
+}
